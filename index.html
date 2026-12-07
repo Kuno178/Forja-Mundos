@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#132a72">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Forja de Mundos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Nunito:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="rail">
+    <div class="logo" title="Forja de Mundos"><svg viewBox="0 0 32 32"><path d="M16 3l11 6v14l-11 6-11-6V9z" fill="#ffcf5a"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#2340b8"/><circle cx="16" cy="16" r="2.6" fill="#ffcf5a"/></svg></div>
+    <button data-view="home" style="--c:#ffb13b" title="Inicio y portada"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg><span>Libro</span></button>
+    <button data-view="write" style="--c:#ff7f5c" title="Escritura"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Escribir</span></button>
+    <button data-view="wiki" style="--c:#c08bff" title="Wiki del mundo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Wiki</span></button>
+    <button data-view="map" style="--c:#2ec4b6" title="Mapas 2D y 3D"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Mapas</span></button>
+    <button data-view="graph" style="--c:#4d9bff" title="Grafo del mundo"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l7.5 1M7 8l4 8M17 10l-4 6"/></svg><span>Grafo</span></button>
+    <button data-view="tree" style="--c:#ff7ad9" title="Árbol de relaciones"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg><span>Árbol</span></button>
+    <button data-view="timeline" style="--c:#ffcf5a" title="Línea de tiempo"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="7" cy="12" r="2"/><circle cx="14" cy="12" r="2"/><path d="M7 10V5h5M14 14v5h5"/></svg><span>Tiempo</span></button>
+    <button data-view="plot" style="--c:#ff9f6e" title="Tramas por capítulo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg><span>Tramas</span></button>
+    <button data-view="board" style="--c:#5ce3b4" title="Lienzo y mapas mentales"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6" rx="1.5"/><rect x="13" y="14" width="8" height="6" rx="1.5"/><path d="M11 7c5 0 3 10 2 10"/></svg><span>Lienzo</span></button>
+    <div class="grow"></div>
+    <button id="btnData" style="--c:#8fa3d9" title="Datos: exportar, importar, instalar"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span>Datos</span></button>
+  </nav>
+
+  <aside id="side">
+    <div class="side-head">
+      <div id="projName" class="proj-name">Mi mundo</div>
+      <button class="ibtn" id="btnSearch" title="Buscar (Ctrl+K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></button>
+    </div>
+    <input id="sideFilter" class="side-filter" placeholder="Filtrar fichas…" aria-label="Filtrar fichas">
+    <div id="tree" class="side-tree"></div>
+    <div class="side-foot"><span id="saveState">Cargando…</span></div>
+  </aside>
+
+  <section id="center">
+    <div id="topbar"><button id="btnMenu" class="ibtn" aria-label="Abrir la lista de fichas"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div id="tabs" role="tablist" aria-label="Pestañas abiertas"></div></div>
+    <main id="main">
+      <div id="loading" class="loading"><div class="spin"></div><p>Abriendo tu mundo…</p></div>
+    </main>
+  </section>
+</div>
+
+<div id="scrim"></div>
+<div id="modalRoot"></div>
+<div id="toast" role="status"></div>
+<div id="palette" class="palette" hidden>
+  <div class="pal-box"><input id="palInput" placeholder="Buscar personajes, lugares, capítulos…" aria-label="Buscar"><div id="palList"></div></div>
+</div>
+
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="features.js"></script>
+<script src="seed.js"></script>
+<script src="home.js"></script>
+<script src="wiki.js"></script>
+<script src="write.js"></script>
+<script src="graph.js"></script>
+<script src="tree.js"></script>
+<script src="timeline.js"></script>
+<script src="board.js"></script>
+<script src="plot.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

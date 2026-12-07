@@ -1,0 +1,29 @@
+FORJA DE MUNDOS — versión instalable para Android
+===================================================
+
+Esta carpeta es la app completa. Para instalarla en el celular tiene que estar
+publicada en una dirección https (es un requisito de Android). La forma gratis
+y más simple es GitHub Pages:
+
+1. Creá una cuenta en github.com (si no tenés).
+2. Tocá "New repository", poné de nombre  forja-de-mundos  y marcá "Public".
+3. En el repositorio: "Add file" > "Upload files" y subí TODOS los archivos de
+   esta carpeta (no la carpeta, su contenido). Confirmá con "Commit changes".
+4. Settings > Pages > Source: "Deploy from a branch", Branch: main, carpeta /(root).
+   Guardá y esperá 1-2 minutos.
+5. Abrí en Chrome del celular:  https://TU-USUARIO.github.io/forja-de-mundos/
+6. Menú de Chrome (⋮) > "Instalar app" (o "Agregar a la pantalla principal").
+   También aparece el botón "Instalar en este dispositivo" en Datos, dentro de la app.
+
+Listo: queda con su ícono, abre en pantalla completa y funciona sin internet.
+
+IMPORTANTE SOBRE TUS DATOS
+- En el celular, todo se guarda en el propio teléfono (no en tu cuenta de Claude).
+- Para pasar tu mundo de la PC al celular: en la PC, Datos > Descargar copia (.json);
+  en el celular, Datos > Importar copia.
+- Hacé copias de vez en cuando (Datos > Descargar copia).
+- La vista 3D del mapa necesita internet la primera vez que la abrís; después queda guardada.
+
+¿QUERÉS UN .APK?
+Con la app ya publicada en GitHub Pages, entrá a https://www.pwabuilder.com,
+pegá tu dirección y elegí "Android": te genera un .apk instalable gratis.
